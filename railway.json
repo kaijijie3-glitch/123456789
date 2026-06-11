@@ -1,26 +1,10 @@
-# Railway 部署配置
-# 参考：https://docs.railway.app
-
-build:
-  builder: NIXPACKS
-
-  # 设置 Node.js 版本
-  nixpacks:
-    providers:
-      - node
-
-  # 构建命令
-  buildCommand: |
-    echo "📦 安装依赖..."
-    cd server && npm install --production
-    echo "🎨 构建前端..."
-    cd ../client && npm install && npm run build
-    echo "✅ 构建完成！"
-
-# 启动命令
-startCommand: cd server && node index.js
-
-# 环境变量
-env:
-  NODE_ENV: production
-  PORT: 3001
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": {
+    "builder": "RAILPACK",
+    "buildCommand": "cd server && npm install --production && cd ../client && npm install && npm run build"
+  },
+  "deploy": {
+    "startCommand": "cd server && node index.js"
+  }
+}
